@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-SOC — Alert triage · ALR-2847</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<div class="layout">
+
+  <nav class="sidebar" aria-label="Primary">
+    <div class="brand">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" role="img" aria-label="AI-SOC shield logo"><path d="M12 2 20 5.5V11c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5.5L12 2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.5 12l2.3 2.4L15.5 9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">AI-SOC</span>
+      <span class="env-badge">LAB</span>
+    </div>
+
+    <div class="nav">
+      <a href="index.html">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="5.5" height="5.5" rx="1.5" stroke="currentColor" stroke-width="1.4"/><rect x="9" y="1.5" width="5.5" height="5.5" rx="1.5" stroke="currentColor" stroke-width="1.4"/><rect x="1.5" y="9" width="5.5" height="5.5" rx="1.5" stroke="currentColor" stroke-width="1.4"/><rect x="9" y="9" width="5.5" height="5.5" rx="1.5" stroke="currentColor" stroke-width="1.4"/></svg>
+        Overview
+      </a>
+      <a href="triage.html" class="active" aria-current="page">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.8c-2.6 0-4.2 1.8-4.2 4.4 0 1.9-.5 3-1.1 3.9-.3.4 0 1 .5 1h9.6c.5 0 .8-.6.5-1-.6-.9-1.1-2-1.1-3.9 0-2.6-1.6-4.4-4.2-4.4Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M6.4 13.4a1.7 1.7 0 0 0 3.2 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        Alerts
+        <span class="count">12</span>
+      </a>
+      <a href="#" onclick="return false">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5c1.2 2.2 3.1 2.6 3.1 5.3A3.1 3.1 0 0 1 8 10a3.1 3.1 0 0 1-3.1-3.2C4.9 4.1 6.8 3.7 8 1.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M3.4 10.6a4.9 4.9 0 0 0 9.2 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        Incidents
+      </a>
+      <a href="#" onclick="return false">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M1.5 6h13M1.5 10.5h13M6 1.5v13M10.5 1.5v13" stroke="currentColor" stroke-width="1.1"/></svg>
+        ATT&amp;CK matrix
+      </a>
+      <a href="#" onclick="return false">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.4"/><path d="M10.8 10.8 14.2 14.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        Threat hunt
+      </a>
+      <a href="#" onclick="return false">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 2.2 12.8 8 4 13.8V2.2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        Playbooks
+      </a>
+      <a href="#" onclick="return false">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="2.2" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.6v2M8 12.4v2M1.6 8h2M12.4 8h2M3.5 3.5l1.4 1.4M11.1 11.1l1.4 1.4M12.5 3.5l-1.4 1.4M4.9 11.1 3.5 12.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        Settings
+      </a>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="user">
+        <span class="avatar">SA</span>
+        <span><span class="user-name" style="display:block">Sachin</span><span class="user-role">Tier-1 analyst</span></span>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main">
+
+    <div class="crumbs">
+      <a href="index.html">← Overview</a>
+      <span style="color:var(--ink-3)">/ Alerts /</span>
+      <span class="mono" style="color:var(--ink-2)">ALR-2847</span>
+      <span class="status-pill">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6.2 4.8 9 10 3.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Auto-contained · 14:32:44
+      </span>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle light / dark theme">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13.5 9.5A6 6 0 0 1 6.5 2.5a6 6 0 1 0 7 7Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+
+    <div class="card alert-header">
+      <div style="flex:999 1 420px;min-width:0;display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;align-items:center;gap:10px">
+          <span class="sev-lg sev-critical sev">CRITICAL</span>
+          <span class="mono" style="font-size:11px;color:var(--ink-3)">first seen 14:32:07 IST · 14 raw events</span>
+        </div>
+        <h1>Credential dumping via LSASS memory access</h1>
+        <div class="chips">
+          <span class="tag">T1003.001 · Credential Access</span>
+          <span class="tag">host WIN-SRV-01</span>
+          <span class="tag">user svc-backup</span>
+          <span class="tag">dst 185.220.101.4</span>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:24px">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:2px">
+          <span class="risk-big">94</span>
+          <span class="risk-label">RISK SCORE</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:7px;min-width:150px">
+          <div class="bar-row" style="font-size:11.5px"><span class="lbl" style="width:58px">Sigma</span><span class="bar-track" style="height:6px"><span class="bar-fill" data-pct="100" style="width:0%"></span></span><span class="bar-val" style="font-size:10.5px">1.00</span></div>
+          <div class="bar-row" style="font-size:11.5px"><span class="lbl" style="width:58px">ML</span><span class="bar-track" style="height:6px"><span class="bar-fill" data-pct="87" style="width:0%"></span></span><span class="bar-val" style="font-size:10.5px">0.87</span></div>
+          <div class="bar-row" style="font-size:11.5px"><span class="lbl" style="width:58px">UEBA</span><span class="bar-track" style="height:6px"><span class="bar-fill" data-pct="78" style="width:0%"></span></span><span class="bar-val" style="font-size:10.5px">0.78</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="columns">
+
+      <div class="col-main">
+
+        <div class="card ai-card">
+          <div class="card-head" style="align-items:center">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" role="img" aria-label="AI" style="color:var(--accent)"><path d="M8 1.6 9.6 6 14 7.6 9.6 9.2 8 13.6 6.4 9.2 2 7.6 6.4 6 8 1.6Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+            <span class="card-title">AI triage summary</span>
+            <span class="conf">confidence 0.91</span>
+            <span class="mono" style="margin-left:auto;font-size:10.5px;color:var(--ink-3)">llama-3.1-8b · RAG · 2.4s</span>
+          </div>
+          <p class="narrative">Likely hands-on credential theft. <strong>rundll32.exe</strong> was spawned by an unusual parent (wmiprvse.exe), opened <strong>lsass.exe</strong> with dump-level access rights, and invoked the MiniDump export of comsvcs.dll — the classic living-off-the-land LSASS dump chain. Forty seconds later the host opened its first-ever TLS session to <strong>185.220.101.4</strong>, consistent with exfiltration of the dump. The service account involved has no history of interactive use on this host.</p>
+          <div class="why">
+            <span class="wlabel">WHY IT FIRED</span>
+            <span>1 · Sigma rule matched comsvcs.dll MiniDump invocation (exact)</span>
+            <span>2 · ML flagged rundll32 parent-child pair as rare (seen 0× in 30d baseline)</span>
+            <span>3 · UEBA: svc-backup never active on WIN-SRV-01 at this hour</span>
+          </div>
+          <div class="chips">
+            <span class="tag">grounded · ATT&amp;CK T1003.001</span>
+            <span class="tag">grounded · Runbook CR-07</span>
+            <span class="tag">2 similar incidents · 30d</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Evidence timeline</span>
+            <span class="card-sub">5 key events of 212 correlated</span>
+          </div>
+          <div class="table-scroll">
+            <div style="min-width:640px;display:flex;flex-direction:column">
+              <div class="evt">
+                <span class="evt-time">14:31:58</span>
+                <span class="evt-src">SYSMON</span>
+                <span class="evt-text">rundll32.exe spawned by wmiprvse.exe — unusual parent</span>
+                <span class="eng eng-ml">ML</span>
+              </div>
+              <div class="evt hot">
+                <span class="evt-time">14:32:01</span>
+                <span class="evt-src">SYSMON</span>
+                <span class="evt-text">ProcessAccess → lsass.exe · GrantedAccess 0x1010</span>
+                <span class="eng eng-rule">RULE</span>
+              </div>
+              <div class="evt hot">
+                <span class="evt-time">14:32:03</span>
+                <span class="evt-src">SYSMON</span>
+                <span class="evt-text">comsvcs.dll MiniDump invoked → C:\Users\Public\dbg.bin</span>
+                <span class="eng eng-rule">RULE</span>
+              </div>
+              <div class="evt">
+                <span class="evt-time">14:32:41</span>
+                <span class="evt-src">SURICATA</span>
+                <span class="evt-text">first-seen outbound TLS → 185.220.101.4:443 · new JA3</span>
+                <span class="eng eng-ml">ML</span>
+              </div>
+              <div class="evt">
+                <span class="evt-time">14:32:44</span>
+                <span class="evt-src">WAZUH</span>
+                <span class="evt-text">active response — network isolation applied to WIN-SRV-01</span>
+                <span class="eng eng-soar">SOAR</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-side">
+
+        <div class="card">
+          <span class="card-title">Response</span>
+          <div style="display:flex;flex-direction:column;gap:9px">
+            <div class="resp-row">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" role="img" aria-label="Done" style="color:var(--good)"><circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.3"/><path d="M4.2 7.2 6.2 9.2 9.8 5.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Host isolated <span class="when">auto · 14:32:44</span>
+            </div>
+            <div class="resp-row">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" role="img" aria-label="Done" style="color:var(--good)"><circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.3"/><path d="M4.2 7.2 6.2 9.2 9.8 5.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              svc-backup disabled <span class="when">auto · 14:32:46</span>
+            </div>
+            <div class="resp-row pending" id="pending-row">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" role="img" aria-label="Pending"><circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.3"/><path d="M7 3.8V7l2.2 1.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+              Block 185.220.101.4 <span class="when">needs approval</span>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;padding-top:4px">
+            <button id="btn-approve" class="btn btn-primary" type="button">Approve firewall block</button>
+            <button id="btn-escalate" class="btn btn-ghost" type="button">Escalate to incident</button>
+            <button id="btn-fp" class="btn btn-ghost muted" type="button">Mark false positive</button>
+          </div>
+          <span style="font-size:11px;color:var(--ink-3);line-height:1.5">Playbook CR-07 · destructive actions always require analyst approval.</span>
+        </div>
+
+        <div class="card">
+          <span class="card-title">Entity context</span>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div class="kv"><span class="k">Host</span><span class="v">WIN-SRV-01 · file server</span></div>
+            <div class="kv"><span class="k">Criticality</span><span class="v warn">Tier-1 asset</span></div>
+            <div class="kv"><span class="k">Account</span><span class="v">svc-backup · service</span></div>
+            <div class="kv"><span class="k">Dst IP</span><span class="v">185.220.101.4 · first seen</span></div>
+            <div class="kv"><span class="k">Intel</span><span class="v bad">2 blocklist hits</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="card-title">Similar incidents · 30d</span>
+          <div style="display:flex;flex-direction:column;gap:9px;font-size:12px">
+            <div style="display:flex;flex-direction:column;gap:2px">
+              <span style="font-weight:500">LSASS dump via procdump.exe</span>
+              <span class="mono" style="font-size:10.5px;color:var(--ink-3)">INC-0192 · resolved · true positive</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:2px">
+              <span style="font-weight:500">Suspicious lsass handle — AV scanner</span>
+              <span class="mono" style="font-size:10.5px;color:var(--ink-3)">INC-0164 · resolved · false positive</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/triage.js"></script>
+</body>
+</html>
